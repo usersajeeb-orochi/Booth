@@ -1,0 +1,5 @@
+# Booth Voice Studio - voice clone add-on (Chatterbox, MIT)
+-r base.in
+torchaudio==2.6.0
+chatterbox-tts==0.1.7
+setuptools==78.1.0

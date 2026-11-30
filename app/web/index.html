@@ -1,0 +1,25 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="light dark">
+  <title>Booth</title>
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="app.css">
+  <script src="js/theme.js"></script>
+  <script type="module" src="js/main.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <nav class="rail" aria-label="Main">
+      <a class="brand" href="#/studio" aria-label="Booth home"><span class="tally" id="tally"></span><b>Booth</b></a>
+      <div class="nav" id="nav"></div>
+      <div class="rail-foot" id="engine-state">Checking engine…</div>
+    </nav>
+    <main class="view" id="view" tabindex="-1"></main>
+  </div>
+  <div id="toasts" role="status" aria-live="polite"></div>
+  <noscript><p style="padding:24px">Booth needs JavaScript. It runs entirely on this computer.</p></noscript>
+</body>
+</html>

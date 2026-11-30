@@ -1,0 +1,19 @@
+# runtime and user data
+runtime/
+models/
+data/*
+!data/.keep
+output/*
+!output/.keep
+inbox/*
+!inbox/.keep
+exports/*
+!exports/.keep
+voices/*
+!voices/.keep
+__pycache__/
+*.pyc
+.pytest_cache/
+*.log
+# never commit keys
+api_key.json
