@@ -30,6 +30,7 @@ from starlette.staticfiles import StaticFiles
 from . import access, audio, bedgen, editor, engines, importers, mcp, pron, render, textproc, transcribe, voices
 from .config import (APP_DIR, APP_NAME, DEFAULT_SETTINGS, EXPORTS, INBOX, MUSIC, OUTPUT, PREVIEWS, ROOT, VERSION, WEB_DIR, read_json,
                      settings, slugify, write_json)
+from . import updater as upd
 from .jobs import JobManager
 from .routes_audio import make_router
 from .schemas import BlendParams, PreviewParams, PronList, RenderParams
@@ -47,6 +48,9 @@ PROJECT_FILES = {"voiceover.mp3", "voiceover.wav", "voiceover.flac", "captions.s
 MAX_UPLOAD = 60 * 1024 * 1024
 
 manager = JobManager()
+MANAGED = os.environ.get("BOOTH_MANAGED") == "1"          # started by setup/bootstrap.py, which can apply updates
+updater = upd.Updater(ROOT, VERSION, os.environ.get("BOOTH_UPDATE_REPO", upd.DEFAULT_REPO),
+                      lambda: bool(settings.all().get("auto_update", True)), MANAGED)
 
 
 # --------------------------------------------------------------------------- security
@@ -142,6 +146,8 @@ async def lifespan(_app):
     editor.prune(30)
     transcribe.prune(30)
     threading.Thread(target=_warm_engine, name="booth-warm", daemon=True).start()
+    if os.environ.get("BOOTH_NO_UPDATE") != "1" and os.environ.get("BOOTH_ENGINE") != "mock":
+        upd.start_background(updater)
     yield
 
 
@@ -158,6 +164,7 @@ def _warm_engine() -> None:
 app = FastAPI(title=APP_NAME, version=VERSION, docs_url=None, redoc_url=None, openapi_url=None, lifespan=lifespan)
 app.state.port = None
 app.state.shutdown = None
+app.state.exit_code = 0
 app.add_middleware(Guard, allowed_hosts=_allowed_hosts)
 
 
@@ -240,7 +247,7 @@ def _clean_settings(patch: dict) -> dict:
         elif k in ("mp3_kbps", "caption_max_chars", "cache_limit_mb") and isinstance(v, int):
             lim = {"mp3_kbps": (96, 320), "caption_max_chars": (16, 90), "cache_limit_mb": (64, 20000)}[k]
             out[k] = max(lim[0], min(lim[1], v))
-        elif k == "open_browser" and isinstance(v, bool):
+        elif k in ("open_browser", "auto_update") and isinstance(v, bool):
             out[k] = v
     return out
 
@@ -602,6 +609,44 @@ def quit_app(request: Request):
     cb = app.state.shutdown
     if cb:
         threading.Timer(0.3, cb).start()
+    return {"ok": True}
+
+
+# --------------------------------------------------------------------------- updates
+@app.get("/api/update")
+def update_status():
+    return updater.status()
+
+
+@app.post("/api/update/check")
+def update_check(request: Request):
+    _ui_only(request)
+    return updater.check()
+
+
+@app.post("/api/update/download")
+def update_download(request: Request):
+    _ui_only(request)
+    try:
+        return updater.download()
+    except upd.UpdateError as e:
+        raise HTTPException(400, str(e))
+
+
+@app.post("/api/update/restart")
+def update_restart(request: Request):
+    """Close Booth with the 'restart me' code; setup/bootstrap.py swaps the staged files in and starts it again."""
+    _ui_only(request)
+    if not MANAGED:
+        raise HTTPException(400, "This copy was not started by Start Booth.bat, so it cannot restart itself. Close it and open Start Booth.bat.")
+    if not updater.status()["ready"]:
+        raise HTTPException(400, "No update is ready to install.")
+    if manager.busy():
+        raise HTTPException(409, "A render is running. Wait for it to finish, then restart.")
+    app.state.exit_code = 75
+    cb = app.state.shutdown
+    if cb:
+        threading.Timer(0.4, cb).start()
     return {"ok": True}
 
 

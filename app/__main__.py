@@ -62,6 +62,16 @@ def _is_loopback(host: str) -> bool:
     return host in ("127.0.0.1", "localhost", "::1")
 
 
+def _mark_healthy() -> None:
+    """Tell setup/bootstrap.py this version started properly (it rolls an update back if this never appears)."""
+    try:
+        d = ROOT / "updates"
+        d.mkdir(exist_ok=True)
+        (d / "healthy.json").write_text(json.dumps({"version": VERSION, "at": time.time()}), encoding="utf-8")
+    except OSError:
+        pass
+
+
 # --------------------------------------------------------------------------- serve
 def serve(host: str, port0: int, open_browser: bool) -> int:
     _setup_logging()
@@ -101,12 +111,14 @@ def serve(host: str, port0: int, open_browser: bool) -> int:
             if getattr(server, "started", False):
                 break
             time.sleep(0.1)
+        if getattr(server, "started", False):
+            _mark_healthy()
         if open_browser and settings.all().get("open_browser", True):
             webbrowser.open(url)
 
     threading.Thread(target=open_when_ready, daemon=True).start()
     server.run()
-    return 0
+    return int(getattr(app.state, "exit_code", 0) or 0)
 
 
 # --------------------------------------------------------------------------- key / connect

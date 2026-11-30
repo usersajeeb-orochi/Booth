@@ -7,5 +7,6 @@ if not exist "runtime\venv\Scripts\python.exe" (
   exit /b 1
 )
 set "HF_HUB_DISABLE_TELEMETRY=1"
-"runtime\venv\Scripts\python.exe" -m app
+rem bootstrap.py applies a downloaded update before starting, and restarts Booth when an update asks for it.
+"runtime\venv\Scripts\python.exe" "setup\bootstrap.py" run
 if errorlevel 1 pause

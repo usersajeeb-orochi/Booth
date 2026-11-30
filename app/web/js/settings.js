@@ -1,6 +1,7 @@
 import { api } from "./api.js";
 import { state, saveSettings, loadStatus, applyTheme } from "./state.js";
 import { accessPanel } from "./access.js";
+import { updatePanel } from "./update.js";
 import { h, clear, pageHead, toast, ask, segmented, selectField, checkbox, fmtBytes } from "./ui.js";
 
 export async function mountSettings(view) {
@@ -37,6 +38,7 @@ export async function mountSettings(view) {
           if (!(await ask({ title: "Clear the cache?", text: "The next render speaks every sentence again.", confirm: "Clear" }))) return;
           try { const r = await api.post("/api/cache/clear"); cacheText.textContent = `${r.cache.files} sentences, ${fmtBytes(r.cache.bytes)}`; toast(`Freed ${fmtBytes(r.freed)}`); } catch (err) { toast(err.message, "error"); } } }, "Clear cache")))),
       accessPanel(),
+      updatePanel(),
       h("div", { class: "panel" }, h("div", { class: "panel-head" }, h("h2", { text: "About" })), h("div", { class: "p stack" },
         h("div", { class: "muted" }, `Booth ${st.version} · Python ${st.python} · ${st.platform}`),
         h("div", { class: "muted small" }, "Output folder: ", h("code", { text: st.output_dir })),

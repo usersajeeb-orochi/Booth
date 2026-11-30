@@ -2,7 +2,7 @@
 
 A private voiceover workshop that runs on your own computer. Write a script, pick a voice, render it. Edit the audio. Turn any recording into subtitles. Nothing is uploaded anywhere: after the first-time model downloads, Booth works offline.
 
-Version 2.1.0 · Windows 10/11 (64-bit) · no account · no API key
+Version 2.2.0 · Windows 10/11 (64-bit) · no account · no API key
 
 ## What is in it
 
@@ -31,6 +31,10 @@ Optional: **voice cloning** (Chatterbox) from a short sample of a voice you have
 
 ## Install
 
+**Easiest: Booth.exe.** Download `Booth.exe` from the [latest release](../../releases/latest), put it in an empty folder and double-click it. It asks where to keep Booth, downloads it, installs everything inside that folder and starts it. Next time, double-click it again. Windows may warn that the file is from an unknown publisher (the exe is not code-signed); choose *More info* then *Run anyway* if you trust this repository.
+
+**Or by hand:**
+
 1. Unzip the folder somewhere with about 5 GB free (for example `C:\Booth`). Avoid folders that need admin rights, such as `C:\Program Files`.
 2. Double-click **Install.bat**. It downloads a private copy of Python and the components, checks the downloads against known hashes, then fetches the default voices and the speech-recognition model. It needs internet once and takes 10–30 minutes depending on your connection. Nothing is installed outside the Booth folder.
 3. Double-click **Start Booth.bat**. Your browser opens at `http://127.0.0.1:7861`.
@@ -38,6 +42,8 @@ Optional: **voice cloning** (Chatterbox) from a short sample of a voice you have
 To let Claude use Booth, double-click **Connect Claude.bat** (see [API.md](API.md)). Claude in a web browser cannot connect to a program on your computer; use Claude Desktop or Claude Code.
 
 Voice cloning is separate: run **Install Voice Clone (optional).bat** (about 2 GB more).
+
+Booth checks for new versions by itself (Settings > Updates, can be turned off) and installs them only when you press *Restart and update*. See [UPDATES.md](UPDATES.md).
 
 To remove Booth, delete the folder.
 

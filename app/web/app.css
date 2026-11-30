@@ -398,3 +398,14 @@ input.mono { font-family: ui-monospace, "Cascadia Code", Consolas, monospace; fo
 .codebox .btn { flex: none; }
 .btn.small { padding: 3px 10px; font-size: 12.5px; min-height: 0; }
 .row > input.mono { width: auto; flex: 1 1 240px; }
+
+/* updates */
+.update-bar { display: flex; align-items: center; gap: 12px; justify-content: center; padding: 7px 16px; background: var(--panel-2); border-bottom: 1px solid var(--line-strong); font-size: 13px; }
+.update-bar[hidden] { display: none; }
+.update-bar span { color: var(--text); font-weight: 600; }
+.update-cover { position: fixed; inset: 0; z-index: 200; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 8px; background: var(--bg); text-align: center; padding: 24px; }
+.update-cover b { font-size: 18px; }
+pre.relnotes { margin: 0; padding: 10px 12px; max-height: 180px; overflow: auto; white-space: pre-wrap; font: 12.5px/1.55 ui-monospace, "Cascadia Code", Consolas, monospace; border: 1px solid var(--line); border-radius: var(--radius); background: var(--panel-2); color: var(--text-2); }
+.meter { height: 4px; background: var(--line); border-radius: 2px; overflow: hidden; }
+.meter > i { display: block; height: 100%; background: var(--accent); transition: width 0.2s linear; }
+.panel .p .ok { color: var(--ok); font-weight: 600; }

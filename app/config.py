@@ -9,7 +9,7 @@ import threading
 from pathlib import Path
 
 APP_NAME = "Booth"
-VERSION = "2.1.0"
+VERSION = "2.2.0"
 
 APP_DIR = Path(__file__).resolve().parent
 ROOT = Path(os.environ.get("BOOTH_HOME") or APP_DIR.parent).resolve()
@@ -85,6 +85,7 @@ DEFAULT_SETTINGS = {
     "caption_max_chars": 42,
     "cache_limit_mb": 2048,
     "open_browser": True,
+    "auto_update": True,          # check GitHub for new versions and download them quietly
 }
 
 

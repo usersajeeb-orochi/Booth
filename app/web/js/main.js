@@ -10,6 +10,7 @@ import { mountTranscribe } from "./transcribe.js";
 import { mountPron } from "./pron.js";
 import { mountSettings } from "./settings.js";
 import { mountHelp } from "./help.js";
+import { startUpdateBar } from "./update.js";
 import "./perf.js";
 
 const ROUTES = [
@@ -68,6 +69,7 @@ async function boot() {
     return;
   }
   paintEngine();
+  startUpdateBar();
   window.addEventListener("hashchange", route);
   await route();
   setInterval(async () => { try { await loadStatus(); paintEngine(); } catch (e) { /* server stopped */ } }, 4000);

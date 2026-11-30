@@ -16,6 +16,7 @@ Booth downloads and uses the following at install time. Each keeps its own licen
 | NumPy, SciPy, soundfile | BSD-3-Clause / BSD-2-Clause | audio processing |
 | Archivo typeface | SIL Open Font Licence 1.1 | bundled in `app/web/fonts` |
 | docopt 0.6.2 | MIT | bundled wheel in `setup/wheels`, installed by the installer |
+| PyInstaller | GPL-2.0 with a bootloader exception that allows distributing the built exe under any licence | builds Booth.exe in CI only |
 | uv (Astral) | MIT or Apache-2.0 | used only by the installer |
 
 Model and voice licences are set by their authors. You are responsible for having the right to use any voice you clone and any content you process.
